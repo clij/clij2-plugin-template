@@ -1,43 +1,36 @@
-## CLIJ2 plugin template
+## CLIJ2 Add Scalar Plugin
 
-This repository contains a simple CLIJ2 plugin. Clone it to make your own [CLIJ2](https://clij.github.io/clij2-docs) 
-plugin and run your [OpenCL](https://www.khronos.org/opencl/) code from ImageJ macro.
+This repository contains a CLIJ2 plugin implementation in:
 
-Just open [pom.xml](pom.xml) and enter your name, domain, the name of your plugin etc. 
-Afterwards, navigate to [PluginTemplate.java](src/main/java/com/yourdomain/clijplugin/PluginTemplate.java) 
-to inspect the API of a basic CLIJ plugin. 
-Furthermore, you find example OpenCL code in ClearCLs dialect in [template.cl](src/main/java/com/yourdomain/clijplugin/template.cl).
+- [AddScalar.java](src/main/java/com/wangyuer1/clijplugin/AddScalar.java)
+- [add_scalar.cl](src/main/java/com/wangyuer1/clijplugin/add_scalar.cl)
 
-In order to deploy your plugin to your Fiji installation, enter the correct path of your Fiji to the pom file:
+## Build
 
-```xml
-<scijava.app.directory>C:/programs/fiji-win64/Fiji.app/</scijava.app.directory>
+```bash
+mvn -DskipTests package
 ```
 
-Afterwards, run
+## Optional Fiji deployment
 
-```
-mvn install
+You do not need to hardcode your Fiji path in `pom.xml`.  
+Provide it only when installing:
+
+```bash
+mvn -Dscijava.app.directory="C:/path/to/Fiji.app" install
 ```
 
-Restart Fiji and check using this macro if your plugin was installed successfully:
+## Minimal macro test
+
+After installation, restart Fiji and run:
 
 ```java
 run("CLIJ2 Macro Extensions", "cl_device=");
-Ext.CLIJ2_help("pluginTemplate");
+Ext.CLIJ2_help("addScalar");
 ```
 
-The ImageJ log window should then output something like:
+Expected log output includes:
 
 ```java
-Found 1 method(s) containing the pattern "pluginTemplate":
-Ext.CLIJ2_pluginTemplate(Image source, Image destination, Number scalar);
+Ext.CLIJ2_addScalar(Image source, Image destination, Number scalar);
 ```
-
-Next steps would be changing Java and OpenCL code to your needs. Let me know how it goes! Contact me on the 
-image.sc forum by tagging @haesleinhuepf, leave a github issue or drop a mail to rhaase@mpi-cbg.de
-
-Happy coding!
-
-Cheers,
-Robert

@@ -12,18 +12,18 @@
 		<relativePath />
 	</parent>
 
-	<groupId>com.yourdomain</groupId>
+	<groupId>com.wangyuer1</groupId>
 	<!-- note: the artifactId must contain an underscore _ to make ImageJ handle it correctly.-->
-	<artifactId>yourplugin_</artifactId>
+	<artifactId>addscalar_clij2_</artifactId>
 	<version>0.1.0</version>
 
-	<name>YourPlugin</name>
-	<description>YourPlugin</description>
-	<url>http://yourdomain.com</url>
-	<inceptionYear>2020</inceptionYear>
+	<name>CLIJ2 Add Scalar Plugin</name>
+	<description>CLIJ2 plugin adding a scalar value to each pixel in an image.</description>
+	<url>https://github.com/wangyuer1/clij2-addscalar-plugin</url>
+	<inceptionYear>2026</inceptionYear>
 	<organization>
-		<name>Your organisation</name>
-		<url>http://yourdomain.com</url>
+		<name>wangyuer1</name>
+		<url>https://github.com/wangyuer1</url>
 	</organization>
 	<licenses>
 		<license>
@@ -34,10 +34,10 @@
 
 	<developers>
 		<developer>
-			<id>yourid</id>
-			<name>You</name>
-			<url>https://yourdomain.com</url>
-			<organization>Your organisation</organization>
+			<id>wangyuer1</id>
+			<name>wangyuer1</name>
+			<url>https://github.com/wangyuer1</url>
+			<organization>wangyuer1</organization>
 			<roles>
 				<role>developer</role>
 			</roles>
@@ -71,11 +71,9 @@
 	</ciManagement>
 
 	<properties>
-		<package-name>com.yourcompany</package-name>
+		<package-name>com.wangyuer1</package-name>
 		<license.licenseName>bsd_3</license.licenseName>
-		<license.copyrightOwners>You</license.copyrightOwners>
-		<scijava.app.directory>C:/programs/fiji-win64/Fiji.app/</scijava.app.directory>
-		<!--<imagej.app.directory>/home/rhaase/programs/fiji/Fiji.app/</imagej.app.directory>-->
+		<license.copyrightOwners>wangyuer1</license.copyrightOwners>
 	</properties>
 
 	<dependencies>
@@ -88,5 +86,24 @@
 			<artifactId>clij2_</artifactId>
 		</dependency>
 	</dependencies>
+	
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-javadoc-plugin</artifactId>
+				<configuration>
+					<detectLinks>false</detectLinks>
+					<links combine.self="override" />
+					<offlineLinks combine.self="override" />
+					<javadocExecutable>${java.home}/bin/javadoc</javadocExecutable>
+					<encoding>UTF-8</encoding>
+					<docencoding>UTF-8</docencoding>
+					<charset>UTF-8</charset>
+					<additionalparam>-Xdoclint:none</additionalparam>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
 
 </project>
