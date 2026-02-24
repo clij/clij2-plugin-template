@@ -1,0 +1,7 @@
+This repository includes work derived from:
+
+- clij/clij2-plugin-template
+  https://github.com/clij/clij2-plugin-template
+
+Modifications for this template include project cleanup, lab-neutral naming,
+documentation updates, and build hardening.

@@ -1,4 +1,4 @@
-package com.wangyuer1.clijplugin;
+package org.uedalab.clij;
 
 import net.haesleinhuepf.clij.clearcl.ClearCLBuffer;
 import net.haesleinhuepf.clij.macro.CLIJMacroPlugin;
@@ -68,7 +68,7 @@ public class AddScalar extends AbstractCLIJ2Plugin implements CLIJMacroPlugin, C
 
     @Override
     public String getAuthorName() {
-        return "wangyuer1";
+        return "ueda lab";
     }
     
     @Override

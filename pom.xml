@@ -12,32 +12,32 @@
 		<relativePath />
 	</parent>
 
-	<groupId>com.wangyuer1</groupId>
-	<!-- note: the artifactId must contain an underscore _ to make ImageJ handle it correctly.-->
-	<artifactId>addscalar_clij2_</artifactId>
+	<groupId>org.uedalab</groupId>
+	<artifactId>clij2-template-uedalab</artifactId>
 	<version>0.1.0</version>
 
-	<name>CLIJ2 Add Scalar Plugin</name>
-	<description>CLIJ2 plugin adding a scalar value to each pixel in an image.</description>
-	<url>https://github.com/wangyuer1/clij2-addscalar-plugin</url>
+	<name>CLIJ2 Template (ueda lab)</name>
+	<description>Lab-ready template for creating CLIJ2 plugins, including an add-scalar example operation.</description>
+	<url>https://github.com/wangyuer1-lang/clij2-plugin-template</url>
 	<inceptionYear>2026</inceptionYear>
 	<organization>
-		<name>wangyuer1</name>
-		<url>https://github.com/wangyuer1</url>
+		<name>ueda lab</name>
+		<url>https://github.com/wangyuer1-lang</url>
 	</organization>
 	<licenses>
 		<license>
-			<name>Public domain</name>
+			<name>BSD-3-Clause</name>
+			<url>https://opensource.org/license/bsd-3-clause</url>
 			<distribution>repo</distribution>
 		</license>
 	</licenses>
 
 	<developers>
 		<developer>
-			<id>wangyuer1</id>
-			<name>wangyuer1</name>
-			<url>https://github.com/wangyuer1</url>
-			<organization>wangyuer1</organization>
+			<id>ueda-lab</id>
+			<name>ueda lab</name>
+			<url>https://github.com/wangyuer1-lang</url>
+			<organization>ueda lab</organization>
 			<roles>
 				<role>developer</role>
 			</roles>
@@ -57,23 +57,23 @@
 	</mailingLists>
 
 	<scm>
-		<connection>scm:git:git://github.com/clij/clij</connection>
-        <developerConnection>scm:git:git@github.com/clij/clij</developerConnection>
+		<connection>scm:git:git://github.com/wangyuer1-lang/clij2-plugin-template</connection>
+        <developerConnection>scm:git:git@github.com:wangyuer1-lang/clij2-plugin-template.git</developerConnection>
         <tag>HEAD</tag>
-		<url>https://github.com/clij/clij</url>
+		<url>https://github.com/wangyuer1-lang/clij2-plugin-template</url>
 	</scm>
 	<issueManagement>
 		<system>GitHub Issues</system>
-		<url>https://github.com/clij/clij/issues</url>
+		<url>https://github.com/wangyuer1-lang/clij2-plugin-template/issues</url>
 	</issueManagement>
 	<ciManagement>
 		<system>None</system>
 	</ciManagement>
 
 	<properties>
-		<package-name>com.wangyuer1</package-name>
+		<package-name>org.uedalab</package-name>
 		<license.licenseName>bsd_3</license.licenseName>
-		<license.copyrightOwners>wangyuer1</license.copyrightOwners>
+		<license.copyrightOwners>ueda lab</license.copyrightOwners>
 	</properties>
 
 	<dependencies>
