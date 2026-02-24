@@ -1,43 +1,53 @@
-## CLIJ2 plugin template
+## CLIJ2 Template (ueda lab)
 
-This repository contains a simple CLIJ2 plugin. Clone it to make your own [CLIJ2](https://clij.github.io/clij2-docs) 
-plugin and run your [OpenCL](https://www.khronos.org/opencl/) code from ImageJ macro.
+This repository is a clean template for ueda lab members to build new CLIJ2 plugins.  
+It includes a working add-scalar example operation as a starting point.
 
-Just open [pom.xml](pom.xml) and enter your name, domain, the name of your plugin etc. 
-Afterwards, navigate to [PluginTemplate.java](src/main/java/com/yourdomain/clijplugin/PluginTemplate.java) 
-to inspect the API of a basic CLIJ plugin. 
-Furthermore, you find example OpenCL code in ClearCLs dialect in [template.cl](src/main/java/com/yourdomain/clijplugin/template.cl).
+Current example files:
 
-In order to deploy your plugin to your Fiji installation, enter the correct path of your Fiji to the pom file:
+- [AddScalar.java](src/main/java/org/uedalab/clij/AddScalar.java)
+- [add_scalar.cl](src/main/java/org/uedalab/clij/add_scalar.cl)
 
-```xml
-<scijava.app.directory>C:/programs/fiji-win64/Fiji.app/</scijava.app.directory>
+## Build
+
+```bash
+mvn -DskipTests package
 ```
 
-Afterwards, run
+## Optional Fiji deployment
 
-```
-mvn install
+Use CLI argument override instead of hardcoding local paths:
+
+```bash
+mvn -Dscijava.app.directory="C:/path/to/Fiji.app" install
 ```
 
-Restart Fiji and check using this macro if your plugin was installed successfully:
+## How to rename this template for a new plugin
+
+1. Update `pom.xml`: `groupId`, `artifactId`, `name`, `description`.
+2. Rename Java package folder and `package` declaration (currently `org.uedalab.clij`).
+3. Rename the plugin class (currently `AddScalar`) and update [plugins.config](src/main/resources/plugins.config).
+4. Rename macro function name in `@Plugin(... name = "CLIJ2_addScalar")` if needed.
+5. Rename OpenCL file (currently `add_scalar.cl`) and the filename used in `clij2.execute(...)`.
+6. Update the macro help test pattern shown below.
+
+## Minimal macro test
 
 ```java
 run("CLIJ2 Macro Extensions", "cl_device=");
-Ext.CLIJ2_help("pluginTemplate");
+Ext.CLIJ2_help("addScalar");
 ```
 
-The ImageJ log window should then output something like:
+Expected signature includes:
 
 ```java
-Found 1 method(s) containing the pattern "pluginTemplate":
-Ext.CLIJ2_pluginTemplate(Image source, Image destination, Number scalar);
+Ext.CLIJ2_addScalar(Image source, Image destination, Number scalar);
 ```
 
-Next steps would be changing Java and OpenCL code to your needs. Let me know how it goes! Contact me on the 
-image.sc forum by tagging @haesleinhuepf, leave a github issue or drop a mail to rhaase@mpi-cbg.de
+<details>
+<summary>Attribution</summary>
 
-Happy coding!
+This template is derived from the CLIJ2 plugin template project.  
+See [NOTICE](NOTICE) and [LICENSE](LICENSE) for attribution and licensing details.
 
-Cheers,
-Robert
+</details>
